@@ -19,8 +19,10 @@
  */
 
 import { useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import OTPGenerateForm from './OTPGenerateForm';
 import OTPValidateForm from './OTPValidateForm';
+import Button from '@/components/ui/Button';
 
 type AuthStep = 'generate' | 'validate';
 
@@ -35,8 +37,10 @@ interface AuthPageProps {
  * Manages state transitions between mobile input and OTP verification.
  */
 const AuthPage = ({ className = "" }: AuthPageProps) => {
+  const { login } = useAuth();
   const [currentStep, setCurrentStep] = useState<AuthStep>('generate');
   const [mobileNumber, setMobileNumber] = useState<string>('');
+  const [showDemoMode, setShowDemoMode] = useState<boolean>(false);
 
   /**
    * Handles successful OTP generation
@@ -54,6 +58,22 @@ const AuthPage = ({ className = "" }: AuthPageProps) => {
   const handleBackToMobileInput = () => {
     setMobileNumber('');
     setCurrentStep('generate');
+  };
+
+  /**
+   * Handles demo mode login bypass
+   * Useful for testing when OTP service is unavailable
+   */
+  const handleDemoLogin = () => {
+    try {
+      // Create a demo token and mobile number for testing
+      const demoToken = `demo_token_${Date.now()}`;
+      const demoMobile = '9876543210';
+      
+      login(demoToken, demoMobile);
+    } catch (error) {
+      console.error('Demo login failed:', error);
+    }
   };
 
   return (
@@ -118,11 +138,56 @@ const AuthPage = ({ className = "" }: AuthPageProps) => {
           )}
         </div>
 
+        {/* Demo Mode Toggle - Development/Testing Only */}
+        <div className="mt-6 text-center">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowDemoMode(!showDemoMode)}
+            className="text-secondary-500 text-xs"
+          >
+            {showDemoMode ? 'Hide' : 'Show'} Demo Options
+          </Button>
+        </div>
+
+        {/* Demo Mode Panel */}
+        {showDemoMode && (
+          <div className="mt-4 p-4 bg-accent-50 border border-accent-200 rounded-lg animate-slideIn">
+            <div className="text-center">
+              <h3 className="text-sm font-medium text-accent-800 mb-2">
+                🚀 Demo Mode
+              </h3>
+              <p className="text-xs text-accent-700 mb-4">
+                Skip authentication for testing purposes when OTP service is unavailable.
+                <br />
+                <span className="font-medium">For evaluation and demonstration only.</span>
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDemoLogin}
+                className="border-accent-400 text-accent-700 hover:bg-accent-100"
+              >
+                🔓 Enter Demo Mode
+              </Button>
+              <p className="text-xs text-accent-600 mt-2">
+                Demo user: +91 9876543210
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Footer Info */}
         <div className="mt-8 text-center">
           <p className="text-xs text-secondary-500">
             Secure authentication powered by OTP verification
           </p>
+          <div className="flex justify-center items-center mt-2 space-x-2">
+            <div className="w-4 h-4 bg-gradient-to-br from-primary-600 to-primary-800 rounded"></div>
+            <p className="text-xs text-secondary-400">
+              Powered by <a href="https://allsoft.co/" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:text-primary-800">Allsoft®</a>
+            </p>
+          </div>
         </div>
       </div>
     </div>

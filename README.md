@@ -72,12 +72,13 @@ src/
 
 ## 🎨 Design System
 
-### Color Palette
+### Color Palette (Allsoft® Branding)
 
-- **Primary**: Blue tones for main actions and branding
-- **Secondary**: Gray tones for text and subtle elements
-- **Success**: Green tones for positive actions
-- **Warning**: Yellow/Orange tones for cautions
+- **Primary**: Professional blue tones (#0284c7) matching [Allsoft®](https://allsoft.co/) corporate identity
+- **Secondary**: Clean gray scale for text and subtle elements  
+- **Accent**: Gold/Yellow highlights (#eab308) for emphasis and calls-to-action
+- **Success**: Green tones for positive actions and confirmations
+- **Warning**: Amber tones for cautions and important notices
 - **Error**: Red tones for errors and dangerous actions
 
 ### Component Variants
@@ -137,10 +138,12 @@ src/
 
 ### Testing the Application
 
-1. **Authentication Flow**
-   - Enter a 10-digit Indian mobile number
-   - Receive OTP (in development, any 6-digit code works)
-   - Access the document management dashboard
+1. **Authentication Flow** 
+   - **Option A**: Enter a 10-digit Indian mobile number and receive OTP
+   - **Option B**: Use Demo Mode for testing (bypass authentication)
+     - Click "Show Demo Options" on the auth page
+     - Click "Enter Demo Mode" to bypass OTP verification
+     - Access dashboard with demo user (+91 9876543210)
 
 2. **Document Upload**
    - Use drag-and-drop or file picker
@@ -277,16 +280,18 @@ The application integrates with the following endpoints:
 
 ### Completed Features ✅
 
-- ✅ OTP-based authentication flow
+- ✅ OTP-based authentication flow with demo mode bypass
 - ✅ JWT token management with persistence
-- ✅ Document upload with drag-and-drop
-- ✅ Advanced search with multiple filters
-- ✅ Tag management with API suggestions
-- ✅ Responsive UI design
-- ✅ Error boundary implementation
+- ✅ Document upload with drag-and-drop interface
+- ✅ Advanced search with multiple filters and pagination
+- ✅ Intelligent tag management with API suggestions
+- ✅ Responsive UI design with Allsoft® corporate branding
+- ✅ Comprehensive error boundary implementation
 - ✅ TypeScript integration with strict typing
-- ✅ Accessibility compliance
-- ✅ Performance optimization
+- ✅ WCAG 2.1 accessibility compliance
+- ✅ Performance optimization with debouncing and memoization
+- ✅ Demo mode for testing without OTP service
+- ✅ Professional UI matching Allsoft® design standards
 
 ### Future Enhancements 🔮
 

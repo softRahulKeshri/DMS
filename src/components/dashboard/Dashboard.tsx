@@ -141,21 +141,27 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
 
         {/* Quick Stats Card */}
         <div className="mt-12 grid md:grid-cols-3 gap-6">
-          <div className="card text-center">
-            <div className="text-3xl text-primary-600 mb-2">📊</div>
-            <h3 className="font-semibold text-secondary-800 mb-1">Analytics</h3>
-            <p className="text-sm text-secondary-600">View document statistics</p>
+          <div className="card text-center border-l-4 border-primary-600">
+            <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <span className="text-2xl">📊</span>
+            </div>
+            <h3 className="font-semibold text-secondary-800 mb-2">Analytics</h3>
+            <p className="text-sm text-secondary-600">View document statistics and insights</p>
           </div>
           
-          <div className="card text-center">
-            <div className="text-3xl text-success-600 mb-2">🔒</div>
-            <h3 className="font-semibold text-secondary-800 mb-1">Secure Storage</h3>
-            <p className="text-sm text-secondary-600">Enterprise-grade security</p>
+          <div className="card text-center border-l-4 border-success-600">
+            <div className="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <span className="text-2xl">🔒</span>
+            </div>
+            <h3 className="font-semibold text-secondary-800 mb-2">Secure Storage</h3>
+            <p className="text-sm text-secondary-600">Enterprise-grade security and compliance</p>
           </div>
           
-          <div className="card text-center">
-            <div className="text-3xl text-warning-600 mb-2">⚡</div>
-            <h3 className="font-semibold text-secondary-800 mb-1">Fast Search</h3>
+          <div className="card text-center border-l-4 border-accent-600">
+            <div className="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <span className="text-2xl">⚡</span>
+            </div>
+            <h3 className="font-semibold text-secondary-800 mb-2">Fast Search</h3>
             <p className="text-sm text-secondary-600">Lightning-fast document retrieval</p>
           </div>
         </div>

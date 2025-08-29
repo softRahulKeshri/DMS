@@ -191,6 +191,11 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
     <div className={`max-w-md mx-auto ${className}`}>
       <div className="bg-white rounded-lg shadow-lg p-8">
         <div className="text-center mb-8">
+          <div className="flex justify-center mb-4">
+            <div className="w-16 h-16 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center">
+              <span className="text-white font-bold text-xl">AS</span>
+            </div>
+          </div>
           <h2 className="text-2xl font-bold text-secondary-800 mb-2">
             Enter OTP
           </h2>
@@ -228,9 +233,9 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
           {/* Loading indicator */}
           {loadingState === 'loading' && (
             <div className="flex justify-center">
-              <div className="flex items-center space-x-2 text-primary-600">
-                <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full"></div>
-                <span className="text-sm">Verifying OTP...</span>
+              <div className="flex items-center space-x-3 text-primary-600">
+                <div className="animate-spin h-5 w-5 border-2 border-primary-600 border-t-primary-200 rounded-full"></div>
+                <span className="text-sm font-medium">Verifying OTP...</span>
               </div>
             </div>
           )}

@@ -62,7 +62,10 @@ const Layout = ({ children, title = "Document Management System", className = ""
           <div className="flex justify-between items-center h-16">
             {/* Logo and Title */}
             <div className="flex items-center space-x-4">
-              <div className="flex-shrink-0">
+              <div className="flex-shrink-0 flex items-center space-x-2">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary-600 to-primary-800 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">AS</span>
+                </div>
                 <h1 className="text-xl font-bold text-primary-600">
                   DMS
                 </h1>
@@ -153,8 +156,20 @@ const Layout = ({ children, title = "Document Management System", className = ""
       {/* Footer */}
       <footer className="bg-white border-t border-secondary-200 mt-auto">
         <div className="container mx-auto px-4 py-6">
-          <div className="text-center text-sm text-secondary-500">
-            <p>© 2024 Document Management System. Built with React & TypeScript.</p>
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div className="flex items-center space-x-2">
+              <div className="w-6 h-6 bg-gradient-to-br from-primary-600 to-primary-800 rounded flex items-center justify-center">
+                <span className="text-white font-bold text-xs">AS</span>
+              </div>
+              <p className="text-sm text-secondary-600">
+                © 2024 Document Management System
+              </p>
+            </div>
+            <div className="text-center text-sm text-secondary-500">
+              <p>
+                Powered by <a href="https://allsoft.co/" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:text-primary-800 font-medium">Allsoft® Consulting</a>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
