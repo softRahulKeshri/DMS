@@ -33,12 +33,18 @@ interface ExtendedInputProps
       InputHTMLAttributes<HTMLInputElement>,
       | "onChange"
       | "onBlur"
+      | "onKeyDown"
       | "value"
       | "defaultValue"
       | "type"
       | "className"
       | "disabled"
       | "required"
+      | "maxLength"
+      | "max"
+      | "inputMode"
+      | "pattern"
+      | "autoComplete"
     > {}
 
 const Input = forwardRef<HTMLInputElement, ExtendedInputProps>(
@@ -52,9 +58,15 @@ const Input = forwardRef<HTMLInputElement, ExtendedInputProps>(
       required = false,
       onChange,
       onBlur,
+      onKeyDown,
       error,
       label,
       className = "",
+      maxLength,
+      max,
+      inputMode,
+      pattern,
+      autoComplete,
       ...rest
     },
     ref
@@ -124,6 +136,11 @@ const Input = forwardRef<HTMLInputElement, ExtendedInputProps>(
           placeholder={placeholder}
           disabled={disabled}
           required={required}
+          maxLength={maxLength}
+          max={max}
+          inputMode={inputMode}
+          pattern={pattern}
+          autoComplete={autoComplete}
           className={getInputClasses()}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? `${inputId}-error` : undefined}
@@ -137,6 +154,7 @@ const Input = forwardRef<HTMLInputElement, ExtendedInputProps>(
                 onChange: handleChange,
               })}
           onBlur={handleBlur}
+          onKeyDown={onKeyDown}
           {...rest}
         />
 
