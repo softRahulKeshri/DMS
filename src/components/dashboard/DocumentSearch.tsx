@@ -26,6 +26,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { DMSApiService } from '@/services/api';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import TagInput from '@/components/ui/TagInput';
 
 interface DocumentSearchProps {
   className?: string;
@@ -53,7 +54,7 @@ const DocumentSearch = ({ className = "" }: DocumentSearchProps) => {
   const [loadingState, setLoadingState] = useState<LoadingState>('idle');
   const [error, setError] = useState<string>('');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
-  const [currentTag, setCurrentTag] = useState<string>('');
+
   
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(0);
@@ -137,39 +138,14 @@ const DocumentSearch = ({ className = "" }: DocumentSearchProps) => {
   };
 
   /**
-   * Handles tag addition for search filters
+   * Handles tag changes for search filters
    */
-  const addSearchTag = () => {
-    const tag = currentTag.trim();
-    if (tag && !searchData.tags.includes(tag)) {
-      setSearchData(prev => ({
-        ...prev,
-        tags: [...prev.tags, tag]
-      }));
-      setCurrentTag('');
-      setCurrentPage(0);
-    }
-  };
-
-  /**
-   * Removes a tag from search filters
-   */
-  const removeSearchTag = (tagToRemove: string) => {
+  const handleTagsChange = (tags: string[]) => {
     setSearchData(prev => ({
       ...prev,
-      tags: prev.tags.filter(tag => tag !== tagToRemove)
+      tags
     }));
     setCurrentPage(0);
-  };
-
-  /**
-   * Handles tag input key events
-   */
-  const handleTagKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ',') {
-      e.preventDefault();
-      addSearchTag();
-    }
   };
 
   /**
@@ -185,7 +161,7 @@ const DocumentSearch = ({ className = "" }: DocumentSearchProps) => {
       uploadedBy: '',
       searchTerm: '',
     });
-    setCurrentTag('');
+
     setCurrentPage(0);
   };
 
@@ -273,51 +249,13 @@ const DocumentSearch = ({ className = "" }: DocumentSearchProps) => {
               />
 
               {/* Tags Filter */}
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-secondary-700">
-                  Filter by Tags
-                </label>
-                
-                <div className="flex space-x-2">
-                  <Input
-                    type="text"
-                    placeholder="Enter tag and press Enter"
-                    value={currentTag}
-                    onChange={setCurrentTag}
-                    onKeyDown={handleTagKeyPress}
-                    className="flex-1"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={addSearchTag}
-                    disabled={!currentTag.trim()}
-                  >
-                    Add
-                  </Button>
-                </div>
-                
-                {searchData.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {searchData.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm"
-                      >
-                        {tag}
-                        <button
-                          type="button"
-                          onClick={() => removeSearchTag(tag)}
-                          className="ml-2 text-primary-600 hover:text-primary-800 focus:outline-none"
-                          aria-label={`Remove ${tag} tag filter`}
-                        >
-                          ×
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <TagInput
+                label="Filter by Tags"
+                placeholder="Enter tag and press Enter"
+                value={searchData.tags}
+                onChange={handleTagsChange}
+                maxTags={5}
+              />
 
               <div className="flex justify-end">
                 <Button

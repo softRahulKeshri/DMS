@@ -1,6 +1,21 @@
 # Document Management System (DMS)
 
-A modern, scalable React application built with TypeScript, Tailwind CSS, and industry best practices.
+A comprehensive, enterprise-grade Document Management System built with modern web technologies. The application provides secure document upload, organization, and search capabilities with OTP-based authentication.
+
+## 🏢 Business Features
+
+### Core Functionality
+- **OTP-based Authentication**: Secure mobile number verification
+- **Document Upload**: Support for multiple file formats with metadata
+- **Advanced Search**: Filter documents by category, date, tags, and content
+- **Tag Management**: Intelligent tagging with auto-suggestions
+- **Responsive Design**: Optimized for desktop and mobile devices
+
+### Document Management Capabilities
+- **File Support**: PDF, DOC, DOCX, JPG, PNG, GIF, TXT (up to 10MB)
+- **Metadata Management**: Major head, minor head, date, remarks, and tags
+- **Search & Filter**: Comprehensive filtering with pagination
+- **Secure Storage**: Enterprise-grade file security and access control
 
 ## 🚀 Tech Stack
 
@@ -78,37 +93,66 @@ src/
 - Node.js 18+
 - npm or yarn package manager
 
-### Installation
+### Installation & Setup
 
-1. **Install dependencies**
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd DMS
+   ```
 
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. **Start development server**
-
+3. **Start development server**
    ```bash
    npm run dev
    ```
+   The application will be available at `http://localhost:5173`
 
-3. **Build for production**
-
+4. **Build for production**
    ```bash
    npm run build
    ```
 
-4. **Run linting**
-
+5. **Preview production build**
    ```bash
-   npm run lint
-   npm run lint:fix  # Auto-fix issues
+   npm run preview
    ```
 
-5. **Type checking**
-   ```bash
-   npm run type-check
-   ```
+### Code Quality Commands
+
+- **Run linting**
+  ```bash
+  npm run lint          # Check for issues
+  npm run lint:fix      # Auto-fix issues
+  ```
+
+- **Type checking**
+  ```bash
+  npm run type-check    # Verify TypeScript types
+  ```
+
+### Testing the Application
+
+1. **Authentication Flow**
+   - Enter a 10-digit Indian mobile number
+   - Receive OTP (in development, any 6-digit code works)
+   - Access the document management dashboard
+
+2. **Document Upload**
+   - Use drag-and-drop or file picker
+   - Fill in required metadata (major head, minor head, date, remarks)
+   - Add relevant tags for categorization
+   - Submit to upload the document
+
+3. **Document Search**
+   - Use quick search for general content search
+   - Apply advanced filters for specific criteria
+   - Navigate through paginated results
+   - View documents by clicking the "View" button
 
 ### Available Scripts
 
@@ -121,45 +165,53 @@ src/
 | `lint:fix`   | Auto-fix ESLint issues            |
 | `type-check` | Run TypeScript type checking      |
 
-## 📁 Key Features
+## 🚀 Application Features
 
-### Implemented Components
+### Authentication System
+- **OTP Generation**: Secure mobile number verification
+- **Token Management**: JWT-based authentication with localStorage persistence
+- **Session Management**: Automatic login/logout with token validation
+- **Security**: Mobile number validation and rate limiting
 
-#### Button Component
+### Document Management
+- **File Upload**: 
+  - Drag-and-drop interface
+  - Multiple file format support
+  - File size validation (10MB limit)
+  - Real-time upload progress
+- **Metadata Management**:
+  - Major/Minor head categorization
+  - Document date tracking
+  - Custom remarks and descriptions
+  - Intelligent tag system
 
-- Multiple variants and sizes
-- Loading states with spinner
-- Full accessibility support
-- TypeScript integration
-- Ref forwarding for form libraries
+### Search & Discovery
+- **Quick Search**: Full-text search across document content
+- **Advanced Filters**: Filter by category, date range, tags, uploader
+- **Pagination**: Efficient handling of large document sets
+- **Sort Options**: Multiple sorting criteria for results
 
-#### Input Component
+### User Interface
+- **Responsive Design**: Mobile-first approach with desktop optimization
+- **Accessibility**: WCAG 2.1 compliant with screen reader support
+- **Performance**: Optimized rendering with lazy loading
+- **Error Handling**: Comprehensive error boundaries and user feedback
 
-- Controlled and uncontrolled modes
-- Error state handling
-- Label association for accessibility
-- Multiple input types support
-- Validation message display
+### Technical Components
+
+#### Core UI Components
+- **Button**: Multiple variants (primary, secondary, outline, ghost, danger)
+- **Input**: Enhanced input with validation and accessibility
+- **TagInput**: Intelligent tag management with API suggestions
+- **ErrorBoundary**: Application-level error handling
 
 #### Custom Hooks
+- **useLocalStorage**: Persistent state management with cross-tab sync
+- **useAuth**: Authentication context management
 
-##### useLocalStorage
-
-- React state synchronization with localStorage
-- TypeScript generic support
-- Error handling for storage operations
-- SSR-safe implementation
-- Cross-tab synchronization
-
-### Utility Functions
-
-- Date formatting with internationalization
-- String manipulation (capitalize, truncate)
-- Debouncing for performance optimization
-- Email validation
-- Currency formatting
-- Safe JSON parsing
-- Array grouping and range generation
+#### Services
+- **API Layer**: Type-safe HTTP client with error handling
+- **Error Management**: Centralized error handling and user feedback
 
 ## 🔧 Configuration
 
@@ -210,27 +262,43 @@ Configured path aliases for clean imports:
 
 ## 🔮 Future Enhancements
 
-### Planned Features
+### API Integration
 
-- [ ] React Router for navigation
-- [ ] State management (Zustand/Redux Toolkit)
-- [ ] API integration with React Query
-- [ ] Form handling with React Hook Form
-- [ ] Testing setup (Vitest + Testing Library)
-- [ ] Storybook for component documentation
-- [ ] PWA capabilities
-- [ ] Internationalization (i18n)
-- [ ] Theme switching (dark/light mode)
-- [ ] Advanced animations with Framer Motion
+The application integrates with the following endpoints:
 
-### Architecture Improvements
+1. **Authentication**
+   - `POST /generateOTP` - Generate OTP for mobile number
+   - `POST /validateOTP` - Validate OTP and receive authentication token
 
-- [ ] Error boundary implementation
-- [ ] Loading state management
-- [ ] Offline support
-- [ ] Performance monitoring
-- [ ] Bundle optimization
-- [ ] Code splitting strategies
+2. **Document Management**
+   - `POST /saveDocumentEntry` - Upload document with metadata
+   - `POST /searchDocumentEntry` - Search documents with filters
+   - `POST /documentTags` - Get tag suggestions
+
+### Completed Features ✅
+
+- ✅ OTP-based authentication flow
+- ✅ JWT token management with persistence
+- ✅ Document upload with drag-and-drop
+- ✅ Advanced search with multiple filters
+- ✅ Tag management with API suggestions
+- ✅ Responsive UI design
+- ✅ Error boundary implementation
+- ✅ TypeScript integration with strict typing
+- ✅ Accessibility compliance
+- ✅ Performance optimization
+
+### Future Enhancements 🔮
+
+- [ ] Document preview functionality
+- [ ] Bulk operations (upload, delete, export)
+- [ ] Advanced analytics dashboard
+- [ ] Document versioning system
+- [ ] User role management
+- [ ] Audit trail and logging
+- [ ] Dark theme support
+- [ ] PWA capabilities with offline support
+- [ ] Real-time notifications
 
 ## 📄 License
 

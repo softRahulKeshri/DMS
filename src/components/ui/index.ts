@@ -13,6 +13,7 @@
 
 export { default as Button } from "./Button";
 export { default as Input } from "./Input";
+export { default as TagInput } from "./TagInput";
 
 // Export types for external usage
 export type { ButtonProps, InputProps } from "@/types";

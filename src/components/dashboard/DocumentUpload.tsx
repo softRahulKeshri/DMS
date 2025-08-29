@@ -26,6 +26,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { DMSApiService } from '@/services/api';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import TagInput from '@/components/ui/TagInput';
 
 interface DocumentUploadProps {
   className?: string;
@@ -52,7 +53,7 @@ const DocumentUpload = ({ className = "" }: DocumentUploadProps) => {
   const [loadingState, setLoadingState] = useState<LoadingState>('idle');
   const [error, setError] = useState<string>('');
   const [dragActive, setDragActive] = useState<boolean>(false);
-  const [currentTag, setCurrentTag] = useState<string>('');
+
 
   /**
    * Handles file selection from input or drag-and-drop
@@ -144,39 +145,7 @@ const DocumentUpload = ({ className = "" }: DocumentUploadProps) => {
     };
   };
 
-  /**
-   * Handles tag input and addition
-   */
-  const handleTagKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ',') {
-      e.preventDefault();
-      addTag();
-    }
-  };
 
-  /**
-   * Adds a new tag to the list
-   */
-  const addTag = () => {
-    const tag = currentTag.trim();
-    if (tag && !formData.tags.includes(tag)) {
-      setFormData(prev => ({
-        ...prev,
-        tags: [...prev.tags, tag]
-      }));
-      setCurrentTag('');
-    }
-  };
-
-  /**
-   * Removes a tag from the list
-   */
-  const removeTag = (tagToRemove: string) => {
-    setFormData(prev => ({
-      ...prev,
-      tags: prev.tags.filter(tag => tag !== tagToRemove)
-    }));
-  };
 
   /**
    * Validates form data before submission
@@ -415,54 +384,14 @@ const DocumentUpload = ({ className = "" }: DocumentUploadProps) => {
           </div>
 
           {/* Tags Input */}
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-secondary-700">
-              Tags
-            </label>
-            
-            <div className="flex space-x-2">
-              <Input
-                type="text"
-                placeholder="Enter tag and press Enter"
-                value={currentTag}
-                onChange={setCurrentTag}
-                onKeyDown={handleTagKeyPress}
-                disabled={loadingState === 'loading'}
-                className="flex-1"
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={addTag}
-                disabled={!currentTag.trim() || loadingState === 'loading'}
-              >
-                Add
-              </Button>
-            </div>
-            
-            {/* Tag List */}
-            {formData.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-3">
-                {formData.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm"
-                  >
-                    {tag}
-                    <button
-                      type="button"
-                      onClick={() => removeTag(tag)}
-                      disabled={loadingState === 'loading'}
-                      className="ml-2 text-primary-600 hover:text-primary-800 focus:outline-none"
-                      aria-label={`Remove ${tag} tag`}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+          <TagInput
+            label="Tags"
+            placeholder="Enter tag and press Enter"
+            value={formData.tags}
+            onChange={(tags) => setFormData(prev => ({ ...prev, tags }))}
+            disabled={loadingState === 'loading'}
+            maxTags={10}
+          />
 
           {/* Error Message */}
           {error && (
@@ -497,7 +426,6 @@ const DocumentUpload = ({ className = "" }: DocumentUploadProps) => {
                   tags: [],
                   file: null,
                 });
-                setCurrentTag('');
                 setError('');
                 if (fileInputRef.current) fileInputRef.current.value = '';
               }}
