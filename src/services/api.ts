@@ -1,15 +1,15 @@
 /**
  * DMS API Service Layer
- * 
+ *
  * Centralized service for all Document Management System API calls.
- * 
+ *
  * Key features:
  * - Consistent error handling across all endpoints
  * - Type-safe API calls with TypeScript interfaces
  * - Automatic token injection for authenticated requests
  * - Centralized base URL configuration
  * - Clean separation between API logic and component logic
- * 
+ *
  * Architecture decisions:
  * - Uses native fetch API for lightweight HTTP requests
  * - Implements proper error boundaries for network failures
@@ -26,23 +26,19 @@ import {
   DocumentSearchResponse,
   DocumentTagsRequest,
   DocumentTagsResponse,
-  ApiResponse
-} from '@/types';
+  ApiResponse,
+} from "@/types";
 
 // Base API configuration
-const API_BASE_URL = 'https://api.dms.local/api/documentManagement';
+const API_BASE_URL = "https://api.dms.local/api/documentManagement";
 
 /**
  * API Error class for better error handling
  */
 class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public response?: any
-  ) {
+  constructor(message: string, public status: number, public response?: any) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
   }
 }
 
@@ -56,7 +52,7 @@ const fetchWithErrorHandling = async <T>(
   try {
     const response = await fetch(url, {
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         ...options.headers,
       },
       ...options,
@@ -76,10 +72,10 @@ const fetchWithErrorHandling = async <T>(
     if (error instanceof ApiError) {
       throw error;
     }
-    
+
     // Network or parsing errors
     throw new ApiError(
-      error instanceof Error ? error.message : 'Network request failed',
+      error instanceof Error ? error.message : "Network request failed",
       0
     );
   }
@@ -96,11 +92,11 @@ const fetchFormDataWithErrorHandling = async <T>(
   try {
     const headers: Record<string, string> = {};
     if (token) {
-      headers['token'] = token;
+      headers["token"] = token;
     }
 
     const response = await fetch(url, {
-      method: 'POST',
+      method: "POST",
       headers,
       body: formData,
     });
@@ -119,9 +115,9 @@ const fetchFormDataWithErrorHandling = async <T>(
     if (error instanceof ApiError) {
       throw error;
     }
-    
+
     throw new ApiError(
-      error instanceof Error ? error.message : 'File upload failed',
+      error instanceof Error ? error.message : "File upload failed",
       0
     );
   }
@@ -133,23 +129,20 @@ const fetchFormDataWithErrorHandling = async <T>(
 export class DMSApiService {
   /**
    * Generate OTP for mobile number authentication
-   * 
+   *
    * @param request - Mobile number to generate OTP for
    * @returns Promise with API response
    */
   static async generateOTP(request: OTPGenerateRequest): Promise<ApiResponse> {
-    return fetchWithErrorHandling<ApiResponse>(
-      `${API_BASE_URL}/generateOTP`,
-      {
-        method: 'POST',
-        body: JSON.stringify(request),
-      }
-    );
+    return fetchWithErrorHandling<ApiResponse>(`${API_BASE_URL}/generateOTP`, {
+      method: "POST",
+      body: JSON.stringify(request),
+    });
   }
 
   /**
    * Validate OTP and get authentication token
-   * 
+   *
    * @param request - Mobile number and OTP for validation
    * @returns Promise with token and user info
    */
@@ -159,7 +152,7 @@ export class DMSApiService {
     return fetchWithErrorHandling<OTPValidateResponse>(
       `${API_BASE_URL}/validateOTP`,
       {
-        method: 'POST',
+        method: "POST",
         body: JSON.stringify(request),
       }
     );
@@ -167,7 +160,7 @@ export class DMSApiService {
 
   /**
    * Upload document with metadata
-   * 
+   *
    * @param request - File and metadata for upload
    * @param token - Authentication token
    * @returns Promise with upload response
@@ -177,8 +170,8 @@ export class DMSApiService {
     token: string
   ): Promise<ApiResponse> {
     const formData = new FormData();
-    formData.append('file', request.file);
-    formData.append('data', JSON.stringify(request.data));
+    formData.append("file", request.file);
+    formData.append("data", JSON.stringify(request.data));
 
     return fetchFormDataWithErrorHandling<ApiResponse>(
       `${API_BASE_URL}/saveDocumentEntry`,
@@ -189,7 +182,7 @@ export class DMSApiService {
 
   /**
    * Search documents with filters and pagination
-   * 
+   *
    * @param request - Search criteria and pagination params
    * @param token - Authentication token
    * @returns Promise with search results
@@ -201,7 +194,7 @@ export class DMSApiService {
     return fetchWithErrorHandling<DocumentSearchResponse>(
       `${API_BASE_URL}/searchDocumentEntry`,
       {
-        method: 'POST',
+        method: "POST",
         headers: {
           token,
         },
@@ -212,7 +205,7 @@ export class DMSApiService {
 
   /**
    * Get available document tags based on search term
-   * 
+   *
    * @param request - Search term for tag filtering
    * @param token - Authentication token
    * @returns Promise with available tags
@@ -224,7 +217,7 @@ export class DMSApiService {
     return fetchWithErrorHandling<DocumentTagsResponse>(
       `${API_BASE_URL}/documentTags`,
       {
-        method: 'POST',
+        method: "POST",
         headers: {
           token,
         },

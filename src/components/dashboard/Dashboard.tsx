@@ -156,8 +156,8 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
               Lightning Search
             </h3>
             <p className="text-sm text-secondary-600 leading-relaxed">
-              Advanced search with instant results, smart filters, and
-              enhanced categorization.
+              Advanced search with instant results, smart filters, and enhanced
+              categorization.
             </p>
           </div>
         </div>

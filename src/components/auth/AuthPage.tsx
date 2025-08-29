@@ -214,7 +214,9 @@ const AuthPage = ({ className = "" }: AuthPageProps) => {
               End-to-end encryption • OTP verification
             </p>
           </div>
-          <p className="text-xs text-secondary-400">© 2025 Document Management System</p>
+          <p className="text-xs text-secondary-400">
+            © 2025 Document Management System
+          </p>
         </div>
       </div>
     </div>
