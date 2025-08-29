@@ -36,7 +36,14 @@ export interface InputProps extends BaseComponentProps {
   label?: string;
   maxLength?: number;
   max?: string;
-  inputMode?: "text" | "numeric" | "decimal" | "tel" | "search" | "email" | "url";
+  inputMode?:
+    | "text"
+    | "numeric"
+    | "decimal"
+    | "tel"
+    | "search"
+    | "email"
+    | "url";
   pattern?: string;
   autoComplete?: string;
 }

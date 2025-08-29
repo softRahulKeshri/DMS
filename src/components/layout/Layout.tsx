@@ -1,35 +1,20 @@
-/**
- * Main Layout Component for Document Management System
- *
- * Provides the primary layout structure for the application including:
- * - Header with navigation and user info
- * - Main content area with proper spacing
- * - Responsive design for mobile and desktop
- * - Authentication-aware navigation
- *
- * Architecture decisions:
- * - Uses compound component pattern for flexibility
- * - Implements responsive navigation with mobile-first approach
- * - Provides logout functionality in header
- * - Maintains consistent spacing and branding
- * - Uses semantic HTML for better accessibility
- */
-
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { BaseComponentProps } from "@/types";
 import Button from "@/components/ui/Button";
+import {
+  Bars3Icon,
+  XMarkIcon,
+  DocumentTextIcon,
+  SparklesIcon,
+  HeartIcon,
+  ArrowRightOnRectangleIcon,
+} from "@heroicons/react/24/outline";
 
 interface LayoutProps extends BaseComponentProps {
   title?: string;
 }
 
-/**
- * Main Layout Component
- *
- * Renders the application shell with header, navigation, and content area.
- * Handles responsive design and authentication-aware features.
- */
 const Layout = ({
   children,
   title = "Document Management System",
@@ -38,112 +23,105 @@ const Layout = ({
   const { logout, mobileNumber } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  /**
-   * Handles user logout
-   * Clears authentication state and redirects to login
-   */
   const handleLogout = () => {
     try {
       logout();
-      // Navigation will be handled by App.tsx based on auth state
     } catch (error) {
       console.error("Logout failed:", error);
     }
   };
 
-  /**
-   * Toggles mobile navigation menu
-   */
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
   };
 
   return (
-    <div
-      className={`min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100 ${className}`}
-    >
-      {/* Header */}
-      <header className="bg-white shadow-lg border-b border-secondary-200">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo and Title */}
-            <div className="flex items-center space-x-4">
-              <div className="flex-shrink-0 flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-primary-600 to-primary-800 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">AS</span>
+    <div className={`min-h-screen flex flex-col relative overflow-hidden ${className}`}>
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-400/20 to-indigo-400/20 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
+      </div>
+
+      <header className="glass-effect border-b border-white/20 relative z-10">
+        <div className="container mx-auto px-6">
+          <div className="flex justify-between items-center h-20">
+            {/* Premium Logo and Title */}
+            <div className="flex items-center space-x-6">
+              <div className="flex-shrink-0 flex items-center space-x-3 animate-scaleIn">
+                <div className="w-12 h-12 bg-gradient-to-br from-primary-600 via-primary-700 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <DocumentTextIcon className="w-7 h-7 text-white" />
                 </div>
-                <h1 className="text-xl font-bold text-primary-600">DMS</h1>
+                <div>
+                  <h1 className="text-2xl font-bold gradient-text">DMS</h1>
+                  <p className="text-xs text-secondary-500 font-medium">Premium Suite</p>
+                </div>
               </div>
               <div className="hidden md:block">
-                <h2 className="text-lg font-medium text-secondary-800">
+                <h2 className="text-xl font-semibold text-secondary-800 flex items-center">
+                  <SparklesIcon className="w-5 h-5 text-primary-600 mr-2" />
                   {title}
                 </h2>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-4">
-              <span className="text-sm text-secondary-600">
-                Welcome, {mobileNumber}
-              </span>
+            <div className="hidden md:flex items-center space-x-6">
+              <div className="flex items-center space-x-3 px-4 py-2 glass-effect rounded-xl">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center">
+                  <span className="text-white font-semibold text-sm">{mobileNumber?.[0]}</span>
+                </div>
+                <span className="text-sm font-medium text-secondary-700">
+                  {mobileNumber}
+                </span>
+              </div>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleLogout}
-                className="text-secondary-700 border-secondary-300 hover:bg-secondary-50"
+                className="group"
               >
+                <ArrowRightOnRectangleIcon className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
                 Logout
               </Button>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile menu button */}
             <div className="md:hidden">
-              <Button
-                variant="ghost"
-                size="sm"
+              <button
                 onClick={toggleMobileMenu}
-                aria-label="Toggle mobile menu"
-                className="text-secondary-600"
+                className="p-3 rounded-xl glass-effect hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-300"
+                aria-expanded="false"
               >
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  {isMobileMenuOpen ? (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  ) : (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  )}
-                </svg>
-              </Button>
+                <span className="sr-only">Open main menu</span>
+                {isMobileMenuOpen ? (
+                  <XMarkIcon className="h-6 w-6 text-secondary-700" />
+                ) : (
+                  <Bars3Icon className="h-6 w-6 text-secondary-700" />
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Mobile Navigation Menu */}
+          {/* Mobile Navigation */}
           {isMobileMenuOpen && (
-            <div className="md:hidden py-4 border-t border-secondary-200">
-              <div className="flex flex-col space-y-3">
-                <span className="text-sm text-secondary-600 px-2">
-                  Welcome, {mobileNumber}
-                </span>
+            <div className="md:hidden py-6 border-t border-white/20 animate-slideIn">
+              <div className="flex flex-col space-y-4">
+                <div className="flex items-center space-x-3 px-4 py-3 glass-effect rounded-xl">
+                  <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-semibold">{mobileNumber?.[0]}</span>
+                  </div>
+                  <span className="text-sm font-medium text-secondary-700">
+                    {mobileNumber}
+                  </span>
+                </div>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleLogout}
-                  className="self-start text-secondary-700 border-secondary-300 hover:bg-secondary-50"
+                  className="self-start group"
                 >
+                  <ArrowRightOnRectangleIcon className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
                   Logout
                 </Button>
               </div>
@@ -152,31 +130,41 @@ const Layout = ({
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="container mx-auto px-4 py-8">{children}</main>
+      {/* Main Content */}
+      <main className="container mx-auto px-6 py-12 flex-1 relative z-10">
+        <div className="animate-fadeIn">
+          {children}
+        </div>
+      </main>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-secondary-200 mt-auto">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 bg-gradient-to-br from-primary-600 to-primary-800 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-xs">AS</span>
+      {/* Premium Footer */}
+      <footer className="glass-effect border-t border-white/20 mt-auto relative z-10">
+        <div className="container mx-auto px-6 py-8">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+            <div className="flex items-center space-x-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                <DocumentTextIcon className="w-6 h-6 text-white" />
               </div>
-              <p className="text-sm text-secondary-600">
-                © 2024 Document Management System
-              </p>
+              <div>
+                <p className="text-base font-semibold text-secondary-800">
+                  Document Management System
+                </p>
+                <p className="text-xs text-secondary-500">Premium Enterprise Solution</p>
+              </div>
             </div>
-            <div className="text-center text-sm text-secondary-500">
-              <p>
-                Powered by{" "}
+            <div className="text-center text-sm text-secondary-600">
+              <p className="flex items-center justify-center space-x-2">
+                <span>© 2025 AllSoft Solutions.</span>
+                <span className="flex items-center">
+                  Made with <HeartIcon className="w-4 h-4 text-red-500 mx-1" /> in India.
+                </span>
+              </p>
+              <p className="mt-2">
                 <a
-                  href="https://allsoft.co/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary-600 hover:text-primary-800 font-medium"
+                  href="mailto:info@allsoft.co"
+                  className="text-primary-600 hover:text-primary-700 font-semibold transition-colors duration-300"
                 >
-                  Allsoft® Consulting
+                  Contact Us
                 </a>
               </p>
             </div>
