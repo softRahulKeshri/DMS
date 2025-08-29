@@ -1,69 +1,10 @@
-// Common types used across the application
-
-export interface BaseEntity {
-  id: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+// Common types for DMS application
 
 export interface ApiResponse<T = unknown> {
   data: T;
   message: string;
   success: boolean;
   errors?: string[];
-}
-
-export interface PaginatedResponse<T = unknown> extends ApiResponse<T[]> {
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}
-
-export interface SelectOption {
-  value: string | number;
-  label: string;
-  disabled?: boolean;
-}
-
-export interface User extends BaseEntity {
-  email: string;
-  firstName: string;
-  lastName: string;
-  avatar?: string;
-  role: UserRole;
-  isActive: boolean;
-}
-
-export enum UserRole {
-  ADMIN = "admin",
-  USER = "user",
-  MODERATOR = "moderator",
-}
-
-// Form types
-export interface FormField {
-  name: string;
-  label: string;
-  type:
-    | "text"
-    | "email"
-    | "password"
-    | "number"
-    | "select"
-    | "textarea"
-    | "checkbox";
-  required?: boolean;
-  placeholder?: string;
-  options?: SelectOption[];
-  validation?: {
-    min?: number;
-    max?: number;
-    pattern?: RegExp;
-    message?: string;
-  };
 }
 
 // Component props types
@@ -100,44 +41,6 @@ export interface InputProps extends BaseComponentProps {
   autoComplete?: string;
 }
 
-// API types
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  user: User;
-  token: string;
-  refreshToken: string;
-}
-
-// Theme types
-export interface Theme {
-  colors: {
-    primary: Record<string, string>;
-    secondary: Record<string, string>;
-    success: Record<string, string>;
-    warning: Record<string, string>;
-    error: Record<string, string>;
-  };
-  spacing: Record<string, string>;
-  typography: {
-    fontSizes: Record<string, string>;
-    fontWeights: Record<string, number>;
-  };
-}
-
-// Navigation types
-export interface NavItem {
-  label: string;
-  href: string;
-  icon?: React.ComponentType;
-  children?: NavItem[];
-  badge?: string | number;
-}
-
-// Loading states
 export type LoadingState = "idle" | "loading" | "success" | "error";
 
 // Document Management System Types

@@ -43,7 +43,8 @@ const OTPGenerateForm = ({
   });
   const [loadingState, setLoadingState] = useState<LoadingState>("idle");
   const [error, setError] = useState<string>("");
-  const [showRegistrationAlert, setShowRegistrationAlert] = useState<boolean>(false);
+  const [showRegistrationAlert, setShowRegistrationAlert] =
+    useState<boolean>(false);
 
   /**
    * Validates Indian mobile number format
@@ -81,7 +82,7 @@ const OTPGenerateForm = ({
     if (error) {
       setError("");
     }
-    
+
     // Hide registration alert when user starts typing
     if (showRegistrationAlert) {
       setShowRegistrationAlert(false);
@@ -118,17 +119,17 @@ const OTPGenerateForm = ({
 
       // Notify parent component of successful OTP generation
       onOTPGenerated(cleanedMobile);
-          } catch (error) {
-        setLoadingState("error");
-        setShowRegistrationAlert(true);
+    } catch (error) {
+      setLoadingState("error");
+      setShowRegistrationAlert(true);
 
-        // Handle different error types with user-friendly messages
-        if (error instanceof Error) {
-          setError(error.message);
-        } else {
-          setError("Failed to generate OTP. Please try again.");
-        }
+      // Handle different error types with user-friendly messages
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError("Failed to generate OTP. Please try again.");
       }
+    }
   };
 
   /**
@@ -198,16 +199,24 @@ const OTPGenerateForm = ({
                     Number Not Registered
                   </h4>
                   <p className="text-amber-700 text-xs mb-3">
-                    This mobile number is not registered in our system. There's no registration API available, 
-                    but you can still explore all the amazing features of our Document Management System!
+                    This mobile number is not registered in our system. There's
+                    no registration API available, but you can still explore all
+                    the amazing features of our Document Management System!
                   </p>
                   <div className="bg-accent-100 border border-accent-300 rounded-lg p-3">
                     <p className="text-accent-800 text-xs font-medium mb-1">
                       🎯 Want to see the main features?
                     </p>
                     <p className="text-accent-700 text-xs">
-                      Scroll down and click <span className="font-mono bg-accent-200 px-1 rounded text-accent-900">"Show Demo Options"</span> 
-                      then <span className="font-mono bg-accent-200 px-1 rounded text-accent-900">"🔓 Enter Demo Mode"</span> to explore:
+                      Scroll down and click{" "}
+                      <span className="font-mono bg-accent-200 px-1 rounded text-accent-900">
+                        "Show Demo Options"
+                      </span>
+                      then{" "}
+                      <span className="font-mono bg-accent-200 px-1 rounded text-accent-900">
+                        "🔓 Enter Demo Mode"
+                      </span>{" "}
+                      to explore:
                     </p>
                     <ul className="text-accent-700 text-xs mt-2 space-y-1">
                       <li>• 📄 Document Upload with drag-and-drop</li>

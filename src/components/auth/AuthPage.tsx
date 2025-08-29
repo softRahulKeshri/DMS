@@ -156,7 +156,8 @@ const AuthPage = ({ className = "" }: AuthPageProps) => {
               👋 New here? Want to explore the features?
             </p>
             <p className="text-xs text-accent-600">
-              Most numbers aren't registered. Use Demo Mode to see the full DMS interface!
+              Most numbers aren't registered. Use Demo Mode to see the full DMS
+              interface!
             </p>
           </div>
           <Button
