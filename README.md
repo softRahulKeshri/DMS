@@ -5,6 +5,7 @@ A comprehensive, enterprise-grade Document Management System built with modern w
 ## 🏢 Business Features
 
 ### Core Functionality
+
 - **OTP-based Authentication**: Secure mobile number verification
 - **Document Upload**: Support for multiple file formats with metadata
 - **Advanced Search**: Filter documents by category, date, tags, and content
@@ -12,6 +13,7 @@ A comprehensive, enterprise-grade Document Management System built with modern w
 - **Responsive Design**: Optimized for desktop and mobile devices
 
 ### Document Management Capabilities
+
 - **File Support**: PDF, DOC, DOCX, JPG, PNG, GIF, TXT (up to 10MB)
 - **Metadata Management**: Major head, minor head, date, remarks, and tags
 - **Search & Filter**: Comprehensive filtering with pagination
@@ -75,7 +77,7 @@ src/
 ### Color Palette (Allsoft® Branding)
 
 - **Primary**: Professional blue tones (#0284c7) matching [Allsoft®](https://allsoft.co/) corporate identity
-- **Secondary**: Clean gray scale for text and subtle elements  
+- **Secondary**: Clean gray scale for text and subtle elements
 - **Accent**: Gold/Yellow highlights (#eab308) for emphasis and calls-to-action
 - **Success**: Green tones for positive actions and confirmations
 - **Warning**: Amber tones for cautions and important notices
@@ -97,23 +99,28 @@ src/
 ### Installation & Setup
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd DMS
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Start development server**
+
    ```bash
    npm run dev
    ```
+
    The application will be available at `http://localhost:5173`
 
 4. **Build for production**
+
    ```bash
    npm run build
    ```
@@ -126,6 +133,7 @@ src/
 ### Code Quality Commands
 
 - **Run linting**
+
   ```bash
   npm run lint          # Check for issues
   npm run lint:fix      # Auto-fix issues
@@ -138,7 +146,8 @@ src/
 
 ### Testing the Application
 
-1. **Authentication Flow** 
+1. **Authentication Flow**
+
    - **Option A**: Enter a 10-digit Indian mobile number and receive OTP
    - **Option B**: Use Demo Mode for testing (bypass authentication)
      - Click "Show Demo Options" on the auth page
@@ -146,6 +155,7 @@ src/
      - Access dashboard with demo user (+91 9876543210)
 
 2. **Document Upload**
+
    - Use drag-and-drop or file picker
    - Fill in required metadata (major head, minor head, date, remarks)
    - Add relevant tags for categorization
@@ -171,13 +181,15 @@ src/
 ## 🚀 Application Features
 
 ### Authentication System
+
 - **OTP Generation**: Secure mobile number verification
 - **Token Management**: JWT-based authentication with localStorage persistence
 - **Session Management**: Automatic login/logout with token validation
 - **Security**: Mobile number validation and rate limiting
 
 ### Document Management
-- **File Upload**: 
+
+- **File Upload**:
   - Drag-and-drop interface
   - Multiple file format support
   - File size validation (10MB limit)
@@ -189,12 +201,14 @@ src/
   - Intelligent tag system
 
 ### Search & Discovery
+
 - **Quick Search**: Full-text search across document content
 - **Advanced Filters**: Filter by category, date range, tags, uploader
 - **Pagination**: Efficient handling of large document sets
 - **Sort Options**: Multiple sorting criteria for results
 
 ### User Interface
+
 - **Responsive Design**: Mobile-first approach with desktop optimization
 - **Accessibility**: WCAG 2.1 compliant with screen reader support
 - **Performance**: Optimized rendering with lazy loading
@@ -203,16 +217,19 @@ src/
 ### Technical Components
 
 #### Core UI Components
+
 - **Button**: Multiple variants (primary, secondary, outline, ghost, danger)
 - **Input**: Enhanced input with validation and accessibility
 - **TagInput**: Intelligent tag management with API suggestions
 - **ErrorBoundary**: Application-level error handling
 
 #### Custom Hooks
+
 - **useLocalStorage**: Persistent state management with cross-tab sync
 - **useAuth**: Authentication context management
 
 #### Services
+
 - **API Layer**: Type-safe HTTP client with error handling
 - **Error Management**: Centralized error handling and user feedback
 
@@ -270,6 +287,7 @@ Configured path aliases for clean imports:
 The application integrates with the following endpoints:
 
 1. **Authentication**
+
    - `POST /generateOTP` - Generate OTP for mobile number
    - `POST /validateOTP` - Validate OTP and receive authentication token
 

@@ -1,15 +1,15 @@
 /**
  * OTP Validation Form Component
- * 
+ *
  * Handles the second step of authentication - OTP verification and token generation.
- * 
+ *
  * Features:
  * - 6-digit OTP input with auto-focus and validation
  * - Automatic submission when 6 digits are entered
  * - Resend OTP functionality with cooldown timer
  * - Loading states and error handling
  * - Accessibility support for screen readers
- * 
+ *
  * Architecture decisions:
  * - Uses controlled input pattern for OTP digits
  * - Implements auto-submit for better UX (no manual submit button needed)
@@ -18,12 +18,12 @@
  * - Follows WCAG guidelines for form accessibility
  */
 
-import { useState, useRef, useEffect } from 'react';
-import { OTPValidationFormData, LoadingState } from '@/types';
-import { DMSApiService } from '@/services/api';
-import { useAuth } from '@/contexts/AuthContext';
-import Input from '@/components/ui/Input';
-import Button from '@/components/ui/Button';
+import { useState, useRef, useEffect } from "react";
+import { OTPValidationFormData, LoadingState } from "@/types";
+import { DMSApiService } from "@/services/api";
+import { useAuth } from "@/contexts/AuthContext";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
 
 interface OTPValidateFormProps {
   mobileNumber: string;
@@ -33,16 +33,20 @@ interface OTPValidateFormProps {
 
 /**
  * OTP Validation Form Component
- * 
+ *
  * Renders form for OTP verification and handles authentication completion.
  */
-const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFormProps) => {
+const OTPValidateForm = ({
+  mobileNumber,
+  onBack,
+  className = "",
+}: OTPValidateFormProps) => {
   const { login } = useAuth();
   const [formData, setFormData] = useState<OTPValidationFormData>({
-    otp: '',
+    otp: "",
   });
-  const [loadingState, setLoadingState] = useState<LoadingState>('idle');
-  const [error, setError] = useState<string>('');
+  const [loadingState, setLoadingState] = useState<LoadingState>("idle");
+  const [error, setError] = useState<string>("");
   const [resendCooldown, setResendCooldown] = useState<number>(0);
   const otpInputRef = useRef<HTMLInputElement>(null);
 
@@ -61,7 +65,7 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
   useEffect(() => {
     if (resendCooldown > 0) {
       const timer = setTimeout(() => {
-        setResendCooldown(prev => prev - 1);
+        setResendCooldown((prev) => prev - 1);
       }, 1000);
       return () => clearTimeout(timer);
     }
@@ -73,14 +77,14 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
    */
   const validateOTP = (otp: string): string => {
     if (!otp.trim()) {
-      return 'OTP is required';
+      return "OTP is required";
     }
-    
+
     if (!/^\d{6}$/.test(otp)) {
-      return 'Please enter a valid 6-digit OTP';
+      return "Please enter a valid 6-digit OTP";
     }
-    
-    return '';
+
+    return "";
   };
 
   /**
@@ -88,16 +92,16 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
    */
   const handleOTPChange = (value: string) => {
     // Allow only numbers and limit to 6 digits
-    const cleanedValue = value.replace(/\D/g, '').slice(0, 6);
-    
-    setFormData(prev => ({
+    const cleanedValue = value.replace(/\D/g, "").slice(0, 6);
+
+    setFormData((prev) => ({
       ...prev,
-      otp: cleanedValue
+      otp: cleanedValue,
     }));
-    
+
     // Clear previous errors when user starts typing
     if (error) {
-      setError('');
+      setError("");
     }
 
     // Auto-submit when 6 digits are entered
@@ -116,33 +120,31 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
       return;
     }
 
-    setLoadingState('loading');
-    setError('');
+    setLoadingState("loading");
+    setError("");
 
     try {
       const response = await DMSApiService.validateOTP({
         mobile_number: mobileNumber,
-        otp: otp
+        otp: otp,
       });
 
       if (response.success && response.token) {
-        setLoadingState('success');
-        
+        setLoadingState("success");
+
         // Login user with received token
         login(response.token, mobileNumber);
-        
       } else {
-        setLoadingState('error');
-        setError(response.message || 'Invalid OTP. Please try again.');
+        setLoadingState("error");
+        setError(response.message || "Invalid OTP. Please try again.");
       }
-      
     } catch (error) {
-      setLoadingState('error');
-      
+      setLoadingState("error");
+
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('Failed to validate OTP. Please try again.');
+        setError("Failed to validate OTP. Please try again.");
       }
     }
   };
@@ -161,29 +163,28 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
   const handleResendOTP = async () => {
     if (resendCooldown > 0) return;
 
-    setLoadingState('loading');
-    setError('');
+    setLoadingState("loading");
+    setError("");
 
     try {
       await DMSApiService.generateOTP({
-        mobile_number: mobileNumber
+        mobile_number: mobileNumber,
       });
 
       setResendCooldown(30); // 30 second cooldown
-      setFormData({ otp: '' }); // Clear current OTP
-      
+      setFormData({ otp: "" }); // Clear current OTP
+
       if (otpInputRef.current) {
         otpInputRef.current.focus();
       }
-      
     } catch (error) {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('Failed to resend OTP. Please try again.');
+        setError("Failed to resend OTP. Please try again.");
       }
     } finally {
-      setLoadingState('idle');
+      setLoadingState("idle");
     }
   };
 
@@ -217,7 +218,7 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
             onChange={handleOTPChange}
             error={error}
             required
-            disabled={loadingState === 'loading'}
+            disabled={loadingState === "loading"}
             className="text-center text-2xl tracking-[0.5em] font-mono"
             maxLength={6}
             autoComplete="one-time-code"
@@ -231,7 +232,7 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
           </div>
 
           {/* Loading indicator */}
-          {loadingState === 'loading' && (
+          {loadingState === "loading" && (
             <div className="flex justify-center">
               <div className="flex items-center space-x-3 text-primary-600">
                 <div className="animate-spin h-5 w-5 border-2 border-primary-600 border-t-primary-200 rounded-full"></div>
@@ -245,8 +246,8 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
             type="submit"
             variant="primary"
             size="lg"
-            disabled={formData.otp.length !== 6 || loadingState === 'loading'}
-            loading={loadingState === 'loading'}
+            disabled={formData.otp.length !== 6 || loadingState === "loading"}
+            loading={loadingState === "loading"}
             className="w-full"
           >
             Verify OTP
@@ -261,13 +262,12 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
               variant="ghost"
               size="sm"
               onClick={handleResendOTP}
-              disabled={resendCooldown > 0 || loadingState === 'loading'}
+              disabled={resendCooldown > 0 || loadingState === "loading"}
               className="text-primary-600"
             >
-              {resendCooldown > 0 
-                ? `Resend OTP in ${resendCooldown}s` 
-                : 'Resend OTP'
-              }
+              {resendCooldown > 0
+                ? `Resend OTP in ${resendCooldown}s`
+                : "Resend OTP"}
             </Button>
           </div>
 
@@ -277,7 +277,7 @@ const OTPValidateForm = ({ mobileNumber, onBack, className = "" }: OTPValidateFo
               variant="ghost"
               size="sm"
               onClick={onBack}
-              disabled={loadingState === 'loading'}
+              disabled={loadingState === "loading"}
               className="text-secondary-600"
             >
               ← Change mobile number
