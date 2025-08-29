@@ -144,11 +144,11 @@ const OTPGenerateForm = ({
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <div className="w-16 h-16 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-xl">AS</span>
+              <span className="text-white font-bold text-xl">DMS</span>
             </div>
           </div>
           <h2 className="text-2xl font-bold text-secondary-800 mb-2">
-            Welcome to Allsoft® DMS
+            Welcome to DMS
           </h2>
           <p className="text-secondary-600">
             Enter your mobile number to receive an OTP

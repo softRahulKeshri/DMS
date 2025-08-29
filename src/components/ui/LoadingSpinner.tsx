@@ -1,11 +1,11 @@
 /**
  * Loading Spinner Component
  * 
- * A reusable loading spinner with Allsoft branding colors.
+ * A reusable loading spinner with professional branding colors.
  * 
  * Features:
  * - Multiple sizes (sm, md, lg)
- * - Allsoft brand colors
+ * - Professional brand colors
  * - Smooth animation
  * - Accessibility support
  * - Center alignment option

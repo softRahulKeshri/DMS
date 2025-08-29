@@ -74,9 +74,9 @@ src/
 
 ## 🎨 Design System
 
-### Color Palette (Allsoft® Branding)
+### Color Palette
 
-- **Primary**: Professional blue tones (#0284c7) matching [Allsoft®](https://allsoft.co/) corporate identity
+- **Primary**: Professional blue tones (#0284c7) for clean, modern appearance
 - **Secondary**: Clean gray scale for text and subtle elements
 - **Accent**: Gold/Yellow highlights (#eab308) for emphasis and calls-to-action
 - **Success**: Green tones for positive actions and confirmations
@@ -303,13 +303,13 @@ The application integrates with the following endpoints:
 - ✅ Document upload with drag-and-drop interface
 - ✅ Advanced search with multiple filters and pagination
 - ✅ Intelligent tag management with API suggestions
-- ✅ Responsive UI design with Allsoft® corporate branding
+- ✅ Responsive UI design with professional branding
 - ✅ Comprehensive error boundary implementation
 - ✅ TypeScript integration with strict typing
 - ✅ WCAG 2.1 accessibility compliance
 - ✅ Performance optimization with debouncing and memoization
 - ✅ Demo mode for testing without OTP service
-- ✅ Professional UI matching Allsoft® design standards
+- ✅ Professional UI with clean design standards
 
 ### Future Enhancements 🔮
 
@@ -329,4 +329,4 @@ This project is private and proprietary.
 
 ---
 
-**Built with ❤️ using modern React patterns and CTO-level best practices**
+**Built with modern React and TypeScript**

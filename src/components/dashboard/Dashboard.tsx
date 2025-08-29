@@ -28,7 +28,7 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
     },
     {
       id: "search" as const,
-      label: "Search Documents", 
+      label: "Search Documents",
       icon: MagnifyingGlassIcon,
       description: "Search and filter existing documents",
     },
@@ -41,23 +41,24 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
   return (
     <Layout title="Document Management System" className={className}>
       <div className="max-w-7xl mx-auto">
-        {/* Premium Page Header */}
-        <div className="mb-12 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary-600 to-indigo-600 rounded-3xl mb-6 shadow-lg animate-bounceIn">
-            <DocumentTextIcon className="w-10 h-10 text-white" />
+        {/* Compact Page Header */}
+        <div className="mb-8 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary-600 to-indigo-600 rounded-2xl mb-4 shadow-lg animate-bounceIn">
+            <DocumentTextIcon className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-5xl font-bold gradient-text mb-4">
+          <h1 className="text-3xl font-bold gradient-text mb-2">
             Document Management
           </h1>
-          <p className="text-xl text-secondary-600 max-w-2xl mx-auto">
-            Upload, organize, and search your documents with enterprise-grade security and lightning-fast performance
+          <p className="text-base text-secondary-600 max-w-xl mx-auto">
+            Upload, organize, and search your documents with enterprise-grade
+            security
           </p>
         </div>
 
-        {/* Premium Tab Navigation */}
-        <div className="mb-12">
+        {/* Compact Tab Navigation */}
+        <div className="mb-8">
           <div className="flex justify-center">
-            <nav className="glass-effect rounded-2xl p-2" role="tablist">
+            <nav className="glass-effect rounded-xl p-2" role="tablist">
               {tabs.map((tab, index) => {
                 const IconComponent = tab.icon;
                 return (
@@ -68,7 +69,7 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
                     aria-controls={`${tab.id}-panel`}
                     onClick={() => handleTabChange(tab.id)}
                     className={`
-                      flex items-center space-x-3 py-4 px-8 rounded-xl font-semibold text-base
+                      flex items-center space-x-2 py-3 px-6 rounded-xl font-semibold text-sm
                       transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
                       transform hover:scale-105 active:scale-95
                       ${
@@ -89,7 +90,7 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
         </div>
 
         {/* Tab Content */}
-        <div className="min-h-[600px]">
+        <div className="min-h-[400px]">
           {/* Upload Tab */}
           <div
             role="tabpanel"
@@ -119,35 +120,44 @@ const Dashboard = ({ className = "" }: DashboardProps) => {
           </div>
         </div>
 
-        {/* Premium Feature Cards */}
-        <div className="mt-16 grid md:grid-cols-3 gap-8">
+        {/* Compact Feature Cards */}
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
           <div className="card group cursor-pointer">
-            <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-              <ChartBarIcon className="w-8 h-8 text-white" />
+            <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300">
+              <ChartBarIcon className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-secondary-800 mb-3">Analytics Dashboard</h3>
-            <p className="text-secondary-600 leading-relaxed">
-              Comprehensive insights and analytics to track your document management performance and usage patterns.
+            <h3 className="text-lg font-bold text-secondary-800 mb-2">
+              Analytics Dashboard
+            </h3>
+            <p className="text-sm text-secondary-600 leading-relaxed">
+              Comprehensive insights and analytics to track your document
+              management performance.
             </p>
           </div>
 
           <div className="card group cursor-pointer">
-            <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-              <ShieldCheckIcon className="w-8 h-8 text-white" />
+            <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300">
+              <ShieldCheckIcon className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-secondary-800 mb-3">Enterprise Security</h3>
-            <p className="text-secondary-600 leading-relaxed">
-              Military-grade encryption, compliance certifications, and advanced access controls keep your documents secure.
+            <h3 className="text-lg font-bold text-secondary-800 mb-2">
+              Enterprise Security
+            </h3>
+            <p className="text-sm text-secondary-600 leading-relaxed">
+              Military-grade encryption, compliance certifications, and advanced
+              access controls.
             </p>
           </div>
 
           <div className="card group cursor-pointer">
-            <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-              <BoltIcon className="w-8 h-8 text-white" />
+            <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300">
+              <BoltIcon className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-secondary-800 mb-3">Lightning Search</h3>
-            <p className="text-secondary-600 leading-relaxed">
-              AI-powered search with instant results, smart filters, and intelligent document categorization.
+            <h3 className="text-lg font-bold text-secondary-800 mb-2">
+              Lightning Search
+            </h3>
+            <p className="text-sm text-secondary-600 leading-relaxed">
+              Advanced search with instant results, smart filters, and
+              enhanced categorization.
             </p>
           </div>
         </div>

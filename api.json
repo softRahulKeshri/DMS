@@ -1,7 +1,7 @@
  {
 	"info": {
 		"_postman_id": "e6bdcdaa-1de6-4148-9f6e-a6e6910efd8a",
-		"name": "allsoft Document Management",
+		"name": "Document Management System",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "324350"
 	},
@@ -21,9 +21,9 @@
 					}
 				},
 				"url": {
-					"raw": "https://apis.allsoft.co/api/documentManagement/generateOTP",
+					"raw": "https://api.dms.local/api/documentManagement/generateOTP",
 					"host": [
-						"https://apis.allsoft.co/api/documentManagement/"
+						"https://api.dms.local/api/documentManagement/"
 					],
 					"path": [
 						"generateOTP"
@@ -47,9 +47,9 @@
 					}
 				},
 				"url": {
-					"raw": "https://apis.allsoft.co/api/documentManagement/validateOTP",
+					"raw": "https://api.dms.local/api/documentManagement/validateOTP",
 					"host": [
-						"https://apis.allsoft.co/api/documentManagement/"
+						"https://api.dms.local/api/documentManagement/"
 					],
 					"path": [
 						"validateOTP"
@@ -85,9 +85,9 @@
 					]
 				},
 				"url": {
-					"raw": "https://apis.allsoft.co/api/documentManagement/saveDocumentEntry",
+					"raw": "https://api.dms.local/api/documentManagement/saveDocumentEntry",
 					"host": [
-						"https://apis.allsoft.co/api/documentManagement/"
+						"https://api.dms.local/api/documentManagement/"
 					],
 					"path": [
 						"saveDocumentEntry"
@@ -117,9 +117,9 @@
 					}
 				},
 				"url": {
-					"raw": "https://apis.allsoft.co/api/documentManagement/searchDocumentEntry",
+					"raw": "https://api.dms.local/api/documentManagement/searchDocumentEntry",
 					"host": [
-						"https://apis.allsoft.co/api/documentManagement/"
+						"https://api.dms.local/api/documentManagement/"
 					],
 					"path": [
 						"searchDocumentEntry"
@@ -149,11 +149,11 @@
 					}
 				},
 				"url": {
-					"raw": "https://apis.allsoft.co/api/documentManagement/documentTags",
+					"raw": "https://api.dms.local/api/documentManagement/documentTags",
 					"protocol": "https",
 					"host": [
 						"apis",
-						"allsoft",
+						"system",
 						"co"
 					],
 					"path": [

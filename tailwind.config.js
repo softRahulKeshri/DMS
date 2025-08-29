@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Allsoft Corporate Color Palette - Professional Blue & Gray Theme
+        // Professional Color Palette - Blue & Gray Theme
         primary: {
           50: "#f0f9ff",
           100: "#e0f2fe", 
           200: "#bae6fd",
           300: "#7dd3fc",
           400: "#38bdf8",
-          500: "#0ea5e9", // Allsoft Primary Blue
+          500: "#0ea5e9", // Primary Blue
           600: "#0284c7", // Main brand color
           700: "#0369a1",
           800: "#075985",
@@ -31,14 +31,14 @@ export default {
           900: "#0f172a",
           950: "#020617",
         },
-        // Allsoft Accent Colors
+        // Professional Accent Colors
         accent: {
           50: "#fefce8",
           100: "#fef9c3",
           200: "#fef08a",
           300: "#fde047",
           400: "#facc15",
-          500: "#eab308", // Allsoft Gold/Yellow accent
+          500: "#eab308", // Gold/Yellow accent
           600: "#ca8a04",
           700: "#a16207",
           800: "#854d0e",

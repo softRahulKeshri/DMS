@@ -30,7 +30,7 @@ import {
 } from '@/types';
 
 // Base API configuration
-const API_BASE_URL = 'https://apis.allsoft.co/api/documentManagement';
+const API_BASE_URL = 'https://api.dms.local/api/documentManagement';
 
 /**
  * API Error class for better error handling
